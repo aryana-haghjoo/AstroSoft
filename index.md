@@ -10,8 +10,8 @@ Instructor: Aryana Haghjoo
 
 | | Topic | Slides | Notebook |
 |---|---|---|---|
-| **1** | Why AI in astronomy, ML basics, classification (SDSS stars/galaxies/quasars, Galaxy Zoo morphologies) | [slides](slides/session1.html) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session1_classification.ipynb) |
-| **2** | Identification, enhancement, generative and foundation models (galaxy spectra) | [slides](slides/session2.html) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session2_identify_enhance_generate.ipynb) |
+| **1** | Why AI in astronomy, ML basics, classification (SDSS stars/galaxies/quasars, Galaxy Zoo morphologies) | [Google Slides](https://docs.google.com/presentation/d/1WWbmMHMSK-tNMeF1p1M5KUZmJ0ObJ1SZHXRRV0llD3Y/edit?usp=sharing) · [web version](slides/session1.html) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session1_classification.ipynb) |
+| **2** | Identification, enhancement, generative and foundation models (galaxy spectra) | [Google Slides](https://docs.google.com/presentation/d/1n1kq9obAvJWqE5WSC54MpdmMQfknO_zmvYP8aJY5c3Y/edit?usp=sharing) · [web version](slides/session2.html) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session2_identify_enhance_generate.ipynb) |
 
 ## Before the first session
 
