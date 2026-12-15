@@ -20,7 +20,7 @@ Timing target: ~18 minutes, 15 content slides.
 ## Session 1: Why AI, and teaching a computer to classify
 
 Aryana Haghjoo
-[Course name], [Date]
+AstroSoft (Physics 261), Winter 2027
 
 <!--
 ~30 s. Introduce yourself briefly: grad student, work on ML for spectra.

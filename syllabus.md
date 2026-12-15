@@ -4,92 +4,259 @@ title: Syllabus
 
 # Syllabus
 
-[Download as PDF](syllabus.pdf)
+**Two sessions in AstroSoft (Physics 261), Winter 2027** · [Download the syllabus as PDF](syllabus.pdf)
 
-**Part of:** [Course name, quarter — fill in] (astronomy software for graduate students)  
-**Instructor for this module:** Aryana Haghjoo  
-**Format:** 2 × 50 minutes. Each session is a ~15–20 minute talk followed by a ~30 minute hands-on notebook.  
-**Prerequisites:** Basic Python (NumPy, Matplotlib), which you already used for EAZY and Bagpipes. **No machine learning background is assumed.**
+|                                 |                                                                                                                                 |
+|:--------------------------------|:--------------------------------------------------------------------------------------------------------------------------------|
+| **Course**                      | AstroSoft (Physics 261, Special Topics), UC Riverside                                                                           |
+| **Course instructor**           | Prof. Bahram Mobasher                                                                                                           |
+| **Lecturer for these sessions** | Aryana Haghjoo                                                                                                                  |
+| **When**                        | Wednesday, March 10 and Friday, March 12, 2027 (week 10; dates may change), 3:00–3:50 PM                                        |
+| **Format**                      | In person. Each session is a ~18-minute talk, then ~30 minutes of hands-on work in a Jupyter notebook |
+| **Course website**              | <https://aryana-haghjoo.github.io/ai-in-astronomy/>                                                                             |
 
----
+## Overview
 
-## What you will be able to do by the end
+Modern surveys produce far more data than people can inspect, and
+machine learning (ML) is now part of everyday astronomy: classifying
+galaxies, finding rare objects, cleaning up noisy data, and speeding up
+inference. These two sessions take you from no ML background to training
+and critically evaluating your own models on real and simulated
+astronomical data.
 
-1. Explain *why* machine learning became necessary in astronomy, and what problems it is (and is not) good at.
-2. Use the core vocabulary correctly: features, labels, training/validation/test sets, overfitting, loss, neural network, convolution, latent space.
-3. Train and honestly evaluate a classifier on real survey data (scikit-learn), and a small convolutional neural network on galaxy images (PyTorch).
-4. Recognise the main families of modern methods (classification, identification/anomaly detection, enhancement, generative and foundation models) when you meet them in papers.
-5. Know where to go next: reviews, tutorials and courses.
+**Prerequisites:** basic Python (NumPy, Matplotlib), which you have
+already used with EAZY and Bagpipes in this course. **No machine
+learning background is assumed.**
 
----
+## Learning goals
 
-## Before the first session (10 minutes, please do this in advance)
+By the end of the two sessions you will be able to:
 
-**Option A, recommended: Google Colab** (nothing to install).
+1.  Explain why machine learning became necessary in astronomy, and what
+    it is (and is not) good at.
 
-1. Sign in to a Google account and go to <https://colab.research.google.com>.
-2. Open the notebook for the session (File → Upload notebook, or the "Open in Colab" link we share).
-3. Turn on the free GPU: **Runtime → Change runtime type → T4 GPU**. (Session 1 Part B and Session 2 run without it, but slower.)
-4. Run the first cell. Everything else is already installed on Colab.
+2.  Use the core vocabulary correctly: features, labels,
+    training/validation/test sets, overfitting, loss, neural network,
+    convolution, latent space.
 
-**Option B: your own laptop.**
+3.  Train and honestly evaluate a classifier on real survey data
+    (scikit-learn) and a small convolutional neural network on galaxy
+    images (PyTorch).
 
-```bash
-conda create -n astro-ai python=3.11 -y
-conda activate astro-ai
-pip install numpy pandas matplotlib scikit-learn h5py torch jupyterlab astroquery
-jupyter lab
-```
-(On Apple Silicon `torch` uses the `mps` GPU automatically; the notebooks detect it. The Session 1 image dataset is a 200 MB download, so do it on good Wi-Fi beforehand.)
+4.  Recognise the main families of modern methods in papers:
+    classification, identification and anomaly detection, enhancement,
+    generative models, and foundation models.
 
----
+5.  Know where to go next: reviews, tutorials and courses.
 
-## Session 1: Why AI, and teaching a computer to classify
+## Before the first session (about 10 minutes)
 
-**Talk (~18 min)**
+## Option A (recommended): Google Colab, nothing to install
 
-- *Why now?* From photographic plates to Rubin: data volumes outgrow human eyes. Rubin is expected to deliver ~20 TB of raw images and up to 10 million alerts every night.
-- *Galaxy Zoo (2007):* citizen science classified ~900,000 SDSS galaxies, with more than 50 million classifications from 150,000+ volunteers in its first year. It was a triumph, and it showed the limit: the next surveys are 100–1000× larger.
-- *ML has a longer history than you think:* neural nets classified galaxy morphology in the early 1990s; deep CNNs trained on Galaxy Zoo labels won the 2014 Kaggle Galaxy Challenge (Dieleman et al. 2015).
-- *ML in one picture:* data → features → model → prediction → loss → update. Supervised vs. unsupervised.
-- *Doing it honestly:* train/validation/test splits, overfitting, class imbalance, confusion matrices, and "the model learned the wrong thing".
-- *From features to pixels:* what a convolutional neural network (CNN) does, in pictures.
+1.  Sign in to a Google account and open the Session 1 notebook from the
+    link below or from the course website.
 
-**Hands-on (~30 min): [`session1_classification.ipynb`](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session1_classification.ipynb)** (opens in Colab)
+2.  In Colab, choose **Runtime → Change runtime type
+    → T4 GPU**.
 
-- Part A: classify ~100,000 SDSS objects as **star / galaxy / quasar** from their *ugriz* magnitudes with a random forest. Look at colour–colour diagrams, the confusion matrix, and what happens if we "cheat" with redshift.
-- Part B: train a small CNN on **Galaxy10 SDSS** (21,785 Galaxy Zoo images, 10 morphology classes) and look at its mistakes.
+3.  Run the first cell. Everything else is already installed on Colab.
 
-**Take-home question:** Where in your own research is there a task you do by eye or by hand, over and over?
+## Option B: your own laptop
 
----
+    conda create -n astro-ai python=3.11 -y
+    conda activate astro-ai
+    pip install numpy pandas matplotlib scikit-learn h5py torch jupyterlab astroquery
+    jupyter lab
 
-## Session 2: Beyond classification: finding, enhancing and generating
+On Apple Silicon, PyTorch uses the built-in GPU automatically. The
+Session 1 image dataset is a 200 MB download, so fetch it on good Wi-Fi.
 
-**Talk (~18 min)**
+## Session 1 (Wed, March 10): Why AI, and teaching a computer to classify
 
-- *Identification:* finding rare things in huge haystacks (strong lenses, anomalies, "the weirdest SDSS galaxies"). Regression for physical parameters (e.g., lens parameters in seconds rather than weeks).
-- *Enhancement:* denoising, deblending, deconvolution and super-resolution. When is "enhanced" data trustworthy?
-- *Representation learning:* autoencoders compress spectra or images into a small *latent space*; distances in that space find similar and unusual objects.
-- *Generative models:* VAEs, GANs, diffusion models; and simulation-based inference as an alternative to MCMC for SED/spectral fitting (connects to Bagpipes).
-- *Foundation models:* one large model pretrained on many surveys, reused for many tasks (AstroCLIP, AION-1, Multimodal Universe). Promise and open questions.
-- *Pitfalls:* domain shift (simulation → real data, survey A → survey B), uncertainty quantification, hallucinated features.
-- *My research (2–3 min):* [Aryana: super-resolution of JWST / Roman spectra, Lyman-α].
+**Materials:**
+[Slides](https://docs.google.com/presentation/d/1WWbmMHMSK-tNMeF1p1M5KUZmJ0ObJ1SZHXRRV0llD3Y/edit?usp=sharing)
+[Notebook (open in
+Colab)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session1_classification.ipynb)
 
-**Hands-on (~30 min): [`session2_identify_enhance_generate.ipynb`](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session2_identify_enhance_generate.ipynb)** (opens in Colab)
+## Talk
 
-- Build a toy galaxy-spectrum simulator (continuum + emission lines + redshift + noise), similar in spirit to what Bagpipes does with real physics.
-- **Enhance:** train a 1D CNN that turns noisy, low-resolution spectra into clean, high-resolution ones, and see where it fails.
-- **Identify:** train an autoencoder and use reconstruction error to flag anomalous spectra.
-- **Generate:** sample brand-new spectra from the autoencoder's latent space (a mini-VAE).
-- Optional: try the trained denoiser on a real SDSS spectrum.
+- **Why now?** From photographic plates to the Rubin Observatory, which
+  is expected to produce about 20 TB of raw images and up to 10 million
+  alerts every night.
 
----
+- **Galaxy Zoo (2007):** more than 150,000 volunteers made over 50
+  million classifications of ~900,000 SDSS galaxies in the
+  first year, and created the labelled data that ML needed.
 
-## Assessment
+- **A longer history than you think:** neural networks classified
+  galaxies in 1992; deep networks won the Galaxy Zoo Kaggle challenge in
+  2014–15.
 
-[Aryana / advisor to decide; suggestion:] Completion of both notebooks, plus a one-paragraph answer to the take-home question that proposes one ML method (from either session) for a task in the student's own research, and says how they would test that it works.
+- **ML in one picture:** features, labels, model, loss, training.
+  Supervised vs. unsupervised learning.
+
+- **Doing it honestly:** train/validation/test splits, overfitting,
+  class imbalance, confusion matrices, data leakage.
+
+- **From numbers to pixels:** what a convolutional neural network does.
+
+## Hands-on
+
+- **Part A:** classify ~100,000 SDSS objects as star,
+  galaxy or quasar from their *ugriz* magnitudes with a random forest.
+  Read a colour–colour diagram and a confusion matrix, and see what
+  happens when the model is allowed to “cheat”.
+
+- **Part B:** train a small CNN on Galaxy10 SDSS (21,785 Galaxy Zoo
+  images in 10 morphology classes) and look at its mistakes.
+
+## Session 2 (Fri, March 12): Identify, enhance, generate
+
+**Materials:**
+[Slides](https://docs.google.com/presentation/d/1n1kq9obAvJWqE5WSC54MpdmMQfknO_zmvYP8aJY5c3Y/edit?usp=sharing)
+[Notebook (open in
+Colab)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session2_identify_enhance_generate.ipynb)
+
+## Talk
+
+- **Identification:** finding rare objects (strong lenses, anomalies)
+  and measuring parameters in milliseconds instead of hours.
+
+- **Enhancement:** denoising, deblending and super-resolution of images
+  and spectra, and when “enhanced” data can be trusted.
+
+- **Representation learning:** autoencoders compress spectra into a few
+  numbers (a latent space) where similar objects sit together.
+
+- **Generative models and inference:** VAEs, GANs, diffusion models, and
+  simulation-based inference as an alternative to MCMC for SED and
+  spectral fitting.
+
+- **Foundation models:** one large model pretrained on many surveys and
+  reused for many tasks (AstroCLIP, AION-1, Multimodal Universe), with
+  their open questions.
+
+- **Pitfalls:** domain shift, out-of-distribution inputs, uncertainty,
+  and hallucinated features.
+
+## Hands-on
+
+- Build a toy galaxy-spectrum simulator (Bagpipes in cartoon form).
+
+- **Enhance:** train a 1D CNN that turns noisy, low-resolution spectra
+  into clean, high-resolution ones, and watch it fail on an object
+  unlike its training data.
+
+- **Identify:** use an autoencoder’s reconstruction error to find hidden
+  anomalous spectra.
+
+- **Generate:** sample brand-new spectra from the latent space.
+
+## Something to think about
+
+Is there a task in your own research that you do by eye or by hand, over
+and over? Could you frame it as *features → label*, or as
+finding the unusual objects in a large sample? How would you test that
+an ML method really works for it?
 
 ## Further reading and practice
 
-See [Further reading](further_reading.html).
+## Reviews (start here)
+
+- Smith & Geach (2023), *Astronomia ex machina: a history, primer and
+  outlook on neural networks in astronomy*, RSOS 10, 221454.
+  [arXiv:2211.03796](https://arxiv.org/abs/2211.03796). **Best first
+  read.**
+
+- Baron (2019), *Machine Learning in Astronomy: a practical overview*.
+  [arXiv:1904.07248](https://arxiv.org/abs/1904.07248)
+
+- Huertas-Company & Lanusse (2023), *The Dawes Review 10: The impact of
+  deep learning for the analysis of galaxy surveys*, PASA 40, e001.
+  [arXiv:2210.01813](https://arxiv.org/abs/2210.01813)
+
+- Zhao & Ting, *Foundation Models for Astrophysics*.
+  [arXiv:2608.02573](https://arxiv.org/abs/2608.02573)
+
+- Cranmer, Brehmer & Louppe (2020), *The frontier of simulation-based
+  inference*, PNAS 117, 30055.
+  [arXiv:1911.01429](https://arxiv.org/abs/1911.01429)
+
+## Papers from the lectures
+
+- Storrie-Lombardi, Lahav et al. (1992), MNRAS 259, 8P: neural networks
+  classify galaxy morphology.
+
+- Lintott et al. (2008), MNRAS 389, 1179: Galaxy Zoo.
+  [arXiv:0804.4483](https://arxiv.org/abs/0804.4483)
+
+- Dieleman, Willett & Dambre (2015), MNRAS 450, 1441: CNNs for galaxy
+  morphology. [arXiv:1503.07077](https://arxiv.org/abs/1503.07077)
+
+- Walmsley et al. (2022), MNRAS 509, 3966: Galaxy Zoo DECaLS.
+  [arXiv:2102.08414](https://arxiv.org/abs/2102.08414)
+
+- Baron & Poznanski (2017), MNRAS 465, 4530: the weirdest SDSS galaxies.
+  [arXiv:1611.07526](https://arxiv.org/abs/1611.07526)
+
+- Hezaveh, Perreault Levasseur & Marshall (2017), Nature 548, 555: fast
+  lens modelling with CNNs.
+  [arXiv:1708.08842](https://arxiv.org/abs/1708.08842)
+
+- Schawinski et al. (2017), MNRAS 467, L110: GANs beyond the
+  deconvolution limit.
+  [arXiv:1702.00403](https://arxiv.org/abs/1702.00403)
+
+- Portillo et al. (2020), AJ 160, 45: VAEs for SDSS spectra.
+  [arXiv:2002.10464](https://arxiv.org/abs/2002.10464)
+
+- Melchior et al. (2023), AJ 166, 74: autoencoding galaxy spectra
+  (*spender*). [arXiv:2211.07890](https://arxiv.org/abs/2211.07890)
+
+- Parker et al. (2024), MNRAS 531, 4990: AstroCLIP.
+  [arXiv:2310.03024](https://arxiv.org/abs/2310.03024)
+
+- Multimodal Universe Collaboration (2024), NeurIPS: 100 TB of ML-ready
+  data. [arXiv:2412.02527](https://arxiv.org/abs/2412.02527)
+
+- Parker et al. (2025), NeurIPS: AION-1.
+  [arXiv:2510.17960](https://arxiv.org/abs/2510.17960)
+
+## Books
+
+- Acquaviva (2023), *Machine Learning for Physics and Astronomy*,
+  Princeton University Press.
+
+- Ivezić, Connolly, VanderPlas & Gray (2019, 2nd ed.), *Statistics, Data
+  Mining, and Machine Learning in Astronomy*, Princeton University
+  Press, with the [astroML](https://www.astroml.org) package.
+
+## Courses, tutorials and tools
+
+- **CosmicAI Graduate Certificate in AI and Machine Learning with an
+  Astrophysics-AI Badge** (UT Austin, online, 4 courses). Applications
+  for Fall 2027 close April 15, 2027.
+  [Announcement](https://cosmicai.org/events/applications-open-graduate-certificate-in-ai-and-machine-learning-with-an-astrophysics-ai-badge-nmj79)
+  [Curriculum](https://cosmicai.org/graduatecertificate)
+
+- [astroML](https://www.astroml.org) tutorials: classical ML on real
+  astronomy data.
+
+- [Zoobot](https://github.com/mwalmsley/zoobot): pretrained
+  galaxy-morphology models you can fine-tune on your own images.
+
+- [Multimodal
+  Universe](https://github.com/MultimodalUniverse/MultimodalUniverse):
+  ML-ready images, spectra and light curves from many surveys.
+
+- [AstroCLIP](https://github.com/PolymathicAI/AstroCLIP) code and
+  weights; [spender](https://pypi.org/project/spender) spectrum
+  autoencoder.
+
+- General ML: [scikit-learn
+  tutorials](https://scikit-learn.org/stable/tutorial/index.html),
+  [PyTorch “Learn the
+  Basics”](https://pytorch.org/tutorials/beginner/basics/intro.html),
+  [3Blue1Brown’s neural network
+  videos](https://www.3blue1brown.com/topics/neural-networks), [fast.ai
+  Practical Deep Learning](https://course.fast.ai).

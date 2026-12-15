@@ -15,7 +15,7 @@ Timing target: ~18 minutes, 14 content slides.
 ## Session 2: Identify, enhance, generate (and foundation models)
 
 Aryana Haghjoo
-[Course name], [Date]
+AstroSoft (Physics 261), Winter 2027
 
 <!--
 ~20 s. "Last time: classification. A model learns features → label. Today: three other jobs ML does, which are where most of the current research action is, and then the newest thing: foundation models."
