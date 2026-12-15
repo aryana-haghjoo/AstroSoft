@@ -1,0 +1,4 @@
+title: AI in Astronomy
+description: Two sessions on machine learning for astronomers, from Galaxy Zoo to foundation models
+theme: jekyll-theme-cayman
+exclude: [README.md, slides-src]
