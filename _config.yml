@@ -1,10 +1,10 @@
-title: AI in Astronomy
-description: Two sessions on machine learning for astronomers, from Galaxy Zoo to foundation models
-baseurl: /ai-in-astronomy
+title: AstroSoft
+description: Course materials for AstroSoft (Physics 261, UC Riverside) - a GitHub crash course and AI in Astronomy
+baseurl: /AstroSoft
 markdown: kramdown
 kramdown:
   input: GFM
-exclude: [README.md, slides-src, Gemfile, Gemfile.lock]
+exclude: [README.md, ai-in-astronomy/slides-src, github-crash-course/slides-src, Gemfile, Gemfile.lock]
 defaults:
   - scope: {path: ""}
     values: {layout: default}

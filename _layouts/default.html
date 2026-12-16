@@ -13,37 +13,33 @@
 <body class="{% if page.hero %}has-hero{% endif %}">
   <nav class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="{{ '/' | relative_url }}"><span class="dot"></span>AI in Astronomy</a>
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="dot"></span>AstroSoft</a>
       <div class="links">
-        <a href="{{ '/' | relative_url }}#sessions">Sessions</a>
+        <a href="{{ '/github-crash-course/' | relative_url }}">GitHub crash course</a>
+        <a href="{{ '/ai-in-astronomy/' | relative_url }}">AI in Astronomy</a>
         <a href="{{ '/syllabus.html' | relative_url }}">Syllabus</a>
-        <a href="{{ '/further_reading.html' | relative_url }}">Reading</a>
-        <a href="https://github.com/aryana-haghjoo/ai-in-astronomy">GitHub</a>
+        <a href="https://github.com/aryana-haghjoo/AstroSoft">Repo</a>
       </div>
     </div>
   </nav>
   {% if page.hero %}
   <header class="hero">
     <div class="wrap">
-      <p class="kicker">AstroSoft · Physics 261 · UC Riverside · Winter 2027</p>
-      <h1>AI in Astronomy</h1>
-      <p class="lede">Two sessions on machine learning for astronomers, from Galaxy Zoo to foundation models. No ML background needed.</p>
-      <div class="chips">
-        <span class="chip">Wed, Mar 10 &amp; Fri, Mar 12, 2027</span>
-        <span class="chip">3:00–3:50 PM</span>
-        <span class="chip">Talk + hands-on Colab notebook</span>
-      </div>
-      <p class="tbd">Dates may change.</p>
+      <p class="kicker">{{ page.kicker | default: "AstroSoft · Physics 261 · UC Riverside · Winter 2027" }}</p>
+      <h1>{{ page.heading | default: page.title }}</h1>
+      <p class="lede">{{ page.lede }}</p>
+      {% if page.chips %}<div class="chips">{% for c in page.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>{% endif %}
+      {% if page.tbd %}<p class="tbd">{{ page.tbd }}</p>{% endif %}
     </div>
   </header>
   {% else %}
-  <header class="page-head"><div class="wrap"><p class="kicker">AI in Astronomy · AstroSoft (Physics 261)</p><h1>{{ page.title }}</h1></div></header>
+  <header class="page-head"><div class="wrap"><p class="kicker">{{ page.kicker | default: "AstroSoft · Physics 261" }}</p><h1>{{ page.title }}</h1></div></header>
   {% endif %}
   <main class="wrap content{% if page.hero %} home{% endif %}">
     {{ content }}
   </main>
   <footer class="foot">
-    <div class="wrap">Lecturer: Aryana Haghjoo · Course instructor: Prof. Bahram Mobasher · UC Riverside</div>
+    <div class="wrap">Materials by Aryana Haghjoo · Course instructor: Prof. Bahram Mobasher · UC Riverside</div>
   </footer>
 </body>
 </html>
