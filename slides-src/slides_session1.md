@@ -2,6 +2,13 @@
 marp: true
 theme: default
 paginate: true
+style: |
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap');
+  section { background: #0a0e24 url('https://raw.githubusercontent.com/aryana-haghjoo/ai-in-astronomy/main/assets/bg_content2.png') center/cover; color: #e8ecf4; font-family: Lora, Georgia, serif; }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; color: #fff; }
+  a { color: #6fd3d3; } strong { color: #fff; } code { background: rgba(255,255,255,.08); color: #e8ecf4; }
+  table th, table td { background: transparent !important; color: #e8ecf4; border-color: #2a3a6e; }
+  section::after { color: #a3aec2; }
 title: "AI in Astronomy, Session 1: Why AI, and teaching a computer to classify"
 ---
 
