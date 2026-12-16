@@ -19,7 +19,7 @@ title: Syllabus
 
 <div class="btns"><a class="btn primary" href="{{ '/github-crash-course/' | relative_url }}">Self-paced guide</a> <a class="btn" href="https://docs.google.com/presentation/d/1BRvyw60nJCLKifUJ-Kf11llh-t7NYnIAtRw3L-J3Azw/edit?usp=sharing">Slides</a></div>
 
-Version control is how researchers keep a history of their code, back it up, and share it. This short session starts from zero, so that everyone can use GitHub and run notebooks for the rest of the course. Everything is also written down in the online guide, so you can catch up or come back to it at any time.
+Version control is how researchers keep a history of their code, back it up, and share it. This short session assumes you already use Python and the terminal, but no experience with Git, so that everyone can use GitHub and run notebooks for the rest of the course. Everything is also written down in the online guide, so you can catch up or come back to it at any time.
 
 ### Before the session (about 20 minutes)
 
@@ -38,6 +38,10 @@ Follow the *One-time setup* section of the [guide](https://aryana-haghjoo.github
 - **Working together:** branches, pull requests, forks; good habits (no secrets or large data in repositories).
 
 - **Hands-on (15 minutes):** create a repository, clone it, commit and push a file, and open a notebook from it in Colab.
+
+### After class: good research code habits
+
+The [Good research code habits]({{ '/github-crash-course/research-code-habits.html' | relative_url }}) page on the course website covers how to make research code that others can rerun: project layout, pinned environments (conda or uv), readable code and docstrings, turning notebooks into a small installable package, simple tests, reproducible figures, DOIs and citing software and data, and using AI coding assistants responsibly. It ends with a checklist to go through before submitting a paper.
 
 ## Part 2 (week 10): AI in Astronomy
 
@@ -192,7 +196,7 @@ Is there a task in your own research that you do by eye or by hand, over and ove
 
 ### Git and GitHub
 
-- The course’s [GitHub crash course guide](https://aryana-haghjoo.github.io/AstroSoft/github-crash-course/), with a cheat sheet and troubleshooting.
+- The course’s [GitHub crash course guide](https://aryana-haghjoo.github.io/AstroSoft/github-crash-course/), with a cheat sheet and troubleshooting, and the [Good research code habits]({{ '/github-crash-course/research-code-habits.html' | relative_url }}) page.
 
 - [Software Carpentry: Version Control with Git](https://swcarpentry.github.io/git-novice/), a gentle half-day lesson.
 

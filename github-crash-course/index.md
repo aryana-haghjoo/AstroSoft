@@ -2,7 +2,7 @@
 title: GitHub crash course
 hero: true
 kicker: "AstroSoft · Part 1 · Week 1"
-lede: "Everything you need to keep your code under version control, share it on GitHub, and run notebooks on your laptop or in Google Colab. Starts from zero."
+lede: "Everything you need to keep your code under version control, share it on GitHub, and run notebooks on your laptop or in Google Colab. Assumes you use the terminal; no Git experience needed."
 chips: ["Week 1, Jan 4–8, 2027", "~25-minute live session", "Self-paced guide below"]
 tbd: "The exact day will be announced in class."
 ---
@@ -28,6 +28,15 @@ This page is a complete, self-paced guide. In class we do a short live version (
     <div class="btns">
       <a class="btn primary" href="#setup">Start setup</a>
       <a class="btn" href="#cheatsheet">Cheat sheet</a>
+    </div>
+  </article>
+  <article class="card">
+    <div class="num">After class</div>
+    <h3>Good research code habits</h3>
+    <p>Layout, pinned environments, tests, reproducible figures, DOIs and citing software: how to make research code others can rerun.</p>
+    <div class="btns">
+      <a class="btn primary" href="research-code-habits.html">Read the habits</a>
+      <a class="btn" href="research-code-habits.html#checklist">Paper checklist</a>
     </div>
   </article>
 </div>
@@ -60,7 +69,7 @@ Your files move through four places:
 
 ### Step 2: Install Git
 
-Open a terminal (macOS: *Terminal*; Windows: see below; Linux: your usual terminal) and check whether Git is already there:
+Check whether Git is already installed:
 
 ```bash
 git --version
@@ -178,6 +187,8 @@ On GitHub, a yellow banner offers **Compare & pull request**. A **pull request**
 - **Merge conflicts** happen when two people change the same lines. Git marks the spot in the file with `<<<<<<<`, `=======` and `>>>>>>>`. Edit the file to keep the right version, delete the markers, then `git add` the file and `git commit`.
 
 <h2 id="habits">6. Good habits</h2>
+
+The essentials for any repository are below. For research code there is a full page: **[Good research code habits](research-code-habits.html)** (project layout, pinned environments, docstrings, packaging, tests, reproducible figures, DOIs and citing software, and AI coding assistants).
 
 - **Never commit passwords, API keys or tokens.** Anything pushed to a public repository should be treated as public forever, even if you delete it later. Keep secrets in a file listed in `.gitignore`, or in environment variables.
 - **Keep data out of Git.** Git is for code and small files. GitHub warns about files over 50 MB and blocks files over 100 MB. List data folders in `.gitignore` and write in your README where the data come from (a survey archive, Zenodo, a shared drive).

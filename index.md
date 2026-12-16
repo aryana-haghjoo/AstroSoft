@@ -14,14 +14,15 @@ chips: ["MWF 3:00–3:50 PM", "In person", "Instructor: Prof. Bahram Mobasher"]
   <article class="card">
     <div class="num">Part 1 · Week 1</div>
     <h3>GitHub crash course</h3>
-    <p>Version control from zero: Git and GitHub, setting up Python on your laptop, and running notebooks from GitHub in Google Colab.</p>
+    <p>Version control for researchers: Git and GitHub, setting up Python on your laptop, and running notebooks from GitHub in Google Colab.</p>
     <ul>
       <li>A ~25-minute live session with a hands-on exercise</li>
       <li>A complete self-paced guide, cheat sheet and troubleshooting</li>
+      <li>Good research code habits: reproducible, tested, citable code</li>
     </ul>
     <div class="btns">
       <a class="btn primary" href="{{ '/github-crash-course/' | relative_url }}">Open the guide</a>
-      <a class="btn" href="{{ '/github-crash-course/#setup' | relative_url }}">One-time setup</a>
+      <a class="btn" href="{{ '/github-crash-course/research-code-habits.html' | relative_url }}">Research code habits</a>
     </div>
   </article>
   <article class="card">
