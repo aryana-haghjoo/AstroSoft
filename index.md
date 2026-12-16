@@ -3,7 +3,7 @@ title: AstroSoft
 hero: true
 heading: AstroSoft
 kicker: "Physics 261 · UC Riverside · Winter 2027"
-lede: "Software skills for astronomers. Course materials for two parts of the course: a GitHub crash course at the start of the quarter, and two sessions on AI in Astronomy at the end."
+lede: "Software skills for astronomers. Course materials: a GitHub crash course at the start of the quarter, a guide to good research code habits, and two sessions on AI in Astronomy at the end."
 chips: ["MWF 3:00–3:50 PM", "In person", "Instructor: Prof. Bahram Mobasher"]
 ---
 
@@ -18,11 +18,23 @@ chips: ["MWF 3:00–3:50 PM", "In person", "Instructor: Prof. Bahram Mobasher"]
     <ul>
       <li>A ~25-minute live session with a hands-on exercise</li>
       <li>A complete self-paced guide, cheat sheet and troubleshooting</li>
-      <li>Good research code habits: reproducible, tested, citable code</li>
     </ul>
     <div class="btns">
       <a class="btn primary" href="{{ '/github-crash-course/' | relative_url }}">Open the guide</a>
-      <a class="btn" href="{{ '/github-crash-course/#habits' | relative_url }}">Research code habits</a>
+      <a class="btn" href="{{ '/github-crash-course/#setup' | relative_url }}">One-time setup</a>
+    </div>
+  </article>
+  <article class="card">
+    <div class="num">Self-paced · Any time</div>
+    <h3>Good research code habits</h3>
+    <p>How to write research code that you, your collaborators and your referee can still run in two years.</p>
+    <ul>
+      <li>Layout, pinned environments, tests and reproducible figures</li>
+      <li>DOIs, citing software, and AI coding assistants</li>
+    </ul>
+    <div class="btns">
+      <a class="btn primary" href="{{ '/research-code/' | relative_url }}">Read the habits</a>
+      <a class="btn" href="{{ '/research-code/#checklist' | relative_url }}">Paper checklist</a>
     </div>
   </article>
   <article class="card">
@@ -45,7 +57,7 @@ chips: ["MWF 3:00–3:50 PM", "In person", "Instructor: Prof. Bahram Mobasher"]
   <a class="card" href="{{ '/syllabus.html' | relative_url }}" style="display:block;color:inherit;text-decoration:none">
     <div class="num">Syllabus</div>
     <h3>Schedule, setup and outlines</h3>
-    <p>Both sections in one document, with a <span style="color:var(--teal)">PDF version</span> to download.</p>
+    <p>All sections in one document, with a <span style="color:var(--teal)">PDF version</span> to download.</p>
   </a>
   <a class="card" href="https://github.com/aryana-haghjoo/AstroSoft" style="display:block;color:inherit;text-decoration:none">
     <div class="num">Repository</div>

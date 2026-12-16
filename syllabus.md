@@ -4,13 +4,14 @@ title: Syllabus
 
 # Syllabus
 
-**GitHub crash course and AI in Astronomy · Physics 261, Winter 2027** · [Download the syllabus as PDF](syllabus.pdf)
+**GitHub crash course, research code habits and AI in Astronomy · Physics 261, Winter 2027** · [Download the syllabus as PDF](syllabus.pdf)
 
 | **Course**                      | AstroSoft (Physics 261, Special Topics), UC Riverside                                                                                                                                                          |
 |:--|:--
 | **Course instructor**           | Prof. Bahram Mobasher                                                                                                                                                                                          |
 | **Lecturer for these parts**    | Aryana Haghjoo                                                                                                                                                                                                 |
 | **Part 1: GitHub crash course** | Week 1 (January 4–8, 2027; the day will be announced in class), about 25 minutes in class, plus a self-paced online guide                                                                                      |
+| **Good research code habits**   | Self-paced section of the course website, to read at any time                                                                                                                                                  |
 | **Part 2: AI in Astronomy**     | Wednesday, March 10 and Friday, March 12, 2027 (week 10; dates may change), 3:00–3:50 PM. Each session is a ~18-minute talk, then ~30 minutes of hands-on work in a Jupyter notebook |
 | **Format**                      | In person                                                                                                                                                                                                      |
 | **Course website**              | <https://aryana-haghjoo.github.io/AstroSoft/>                                                                                                                                                                  |
@@ -39,9 +40,11 @@ Follow the *One-time setup* section of the [guide](https://aryana-haghjoo.github
 
 - **Hands-on (15 minutes):** create a repository, clone it, commit and push a file, and open a notebook from it in Colab.
 
-### After class: good research code habits
+## Good research code habits (self-paced, any time)
 
-The [Good habits for research code]({{ '/github-crash-course/#habits' | relative_url }}) section of the guide covers how to make research code that others can rerun: project layout, pinned environments (conda or uv), readable code and docstrings, turning notebooks into a small installable package, simple tests, reproducible figures, DOIs and citing software and data, and using AI coding assistants responsibly. It ends with a checklist to go through before submitting a paper.
+<div class="btns"><a class="btn primary" href="{{ '/research-code/' | relative_url }}">Read the habits</a></div>
+
+How to write research code that you, your collaborators and your referee can still run years later. The page covers project layout, pinned environments (conda or uv), readable code and docstrings, turning notebooks into a small installable package, simple tests, reproducible figures, DOIs and citing software and data, and using AI coding assistants responsibly. It ends with a checklist to go through before submitting a paper.
 
 ## Part 2 (week 10): AI in Astronomy
 
@@ -196,7 +199,7 @@ Is there a task in your own research that you do by eye or by hand, over and ove
 
 ### Git and GitHub
 
-- The course’s [GitHub crash course guide](https://aryana-haghjoo.github.io/AstroSoft/github-crash-course/), with a cheat sheet and troubleshooting, including the [Good habits for research code]({{ '/github-crash-course/#habits' | relative_url }}) section.
+- The course’s [GitHub crash course guide](https://aryana-haghjoo.github.io/AstroSoft/github-crash-course/), with a cheat sheet and troubleshooting, and the [Good research code habits]({{ '/research-code/' | relative_url }}) section of the website.
 
 - [Software Carpentry: Version Control with Git](https://swcarpentry.github.io/git-novice/), a gentle half-day lesson.
 

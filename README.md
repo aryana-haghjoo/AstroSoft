@@ -1,14 +1,15 @@
 # AstroSoft
 
-**Course materials for AstroSoft (Physics 261, UC Riverside, Winter 2027): a GitHub crash course and two sessions on AI in Astronomy.**
+**Course materials for AstroSoft (Physics 261, UC Riverside, Winter 2027): a GitHub crash course, good research code habits, and two sessions on AI in Astronomy.**
 
 🌐 **Website:** https://aryana-haghjoo.github.io/AstroSoft/
 
-AstroSoft is a graduate course on software for astronomers, taught by Prof. Bahram Mobasher. This repository holds two parts of it, written to be self-sufficient so future cohorts can work through them on their own:
+AstroSoft is a graduate course on software for astronomers, taught by Prof. Bahram Mobasher. This repository holds these parts of it, written to be self-sufficient so future cohorts can work through them on their own:
 
 | Part | When | What you get |
 |:--|:--|:--|
 | **1. GitHub crash course** | Week 1 | A ~25-minute live session and a complete [self-paced guide](https://aryana-haghjoo.github.io/AstroSoft/github-crash-course/): Git and GitHub from zero, Python setup, notebooks in Colab, collaboration, cheat sheet, troubleshooting. [Slides](https://docs.google.com/presentation/d/1BRvyw60nJCLKifUJ-Kf11llh-t7NYnIAtRw3L-J3Azw/edit?usp=sharing) |
+| **Good research code habits** | Any time | A self-paced [guide](https://aryana-haghjoo.github.io/AstroSoft/research-code/) to research code others can rerun: layout, pinned environments, tests, reproducible figures, DOIs and citing software, AI coding assistants. |
 | **2. AI in Astronomy** | Week 10 | Two 50-minute sessions (talk + hands-on notebook) on machine learning for astronomers, from Galaxy Zoo to foundation models. No ML background needed. |
 
 ## AI in Astronomy notebooks
@@ -37,6 +38,7 @@ New to Git or conda? Follow the [one-time setup](https://aryana-haghjoo.github.i
 
 ```
 ├── index.md                  # website landing page
+├── research-code/            # Good research code habits (self-paced)
 ├── github-crash-course/      # Part 1: the self-paced guide (index.md), slide export and deck builder
 ├── ai-in-astronomy/          # Part 2
 │   ├── index.md              #   section page
