@@ -6,9 +6,8 @@ title: Syllabus
 
 **Two sessions in AstroSoft (Physics 261), Winter 2027** · [Download the syllabus as PDF](syllabus.pdf)
 
-|                                 |                                                                                                                                 |
-|:--------------------------------|:--------------------------------------------------------------------------------------------------------------------------------|
-| **Course**                      | AstroSoft (Physics 261, Special Topics), UC Riverside                                                                           |
+| **Course** | AstroSoft (Physics 261, Special Topics), UC Riverside |
+|:--|:--|
 | **Course instructor**           | Prof. Bahram Mobasher                                                                                                           |
 | **Lecturer for these sessions** | Aryana Haghjoo                                                                                                                  |
 | **When**                        | Wednesday, March 10 and Friday, March 12, 2027 (week 10; dates may change), 3:00–3:50 PM                                        |
@@ -24,8 +23,7 @@ inference. These two sessions take you from no ML background to training
 and critically evaluating your own models on real and simulated
 astronomical data.
 
-**Prerequisites:** basic Python (NumPy, Matplotlib), which you have
-already used with EAZY and Bagpipes in this course. **No machine
+**Prerequisites:** basic Python (NumPy, Matplotlib). **No machine
 learning background is assumed.**
 
 ## Learning goals
@@ -73,10 +71,7 @@ Session 1 image dataset is a 200 MB download, so fetch it on good Wi-Fi.
 
 ## Session 1 (Wed, March 10): Why AI, and teaching a computer to classify
 
-**Materials:**
-[Slides](https://docs.google.com/presentation/d/1WWbmMHMSK-tNMeF1p1M5KUZmJ0ObJ1SZHXRRV0llD3Y/edit?usp=sharing)
-[Notebook (open in
-Colab)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session1_classification.ipynb)
+<div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session1_classification.ipynb">Open notebook in Colab</a> <a class="btn" href="https://docs.google.com/presentation/d/1WWbmMHMSK-tNMeF1p1M5KUZmJ0ObJ1SZHXRRV0llD3Y/edit?usp=sharing">Slides</a></div>
 
 ## Talk
 
@@ -112,10 +107,7 @@ Colab)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/
 
 ## Session 2 (Fri, March 12): Identify, enhance, generate
 
-**Materials:**
-[Slides](https://docs.google.com/presentation/d/1n1kq9obAvJWqE5WSC54MpdmMQfknO_zmvYP8aJY5c3Y/edit?usp=sharing)
-[Notebook (open in
-Colab)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session2_identify_enhance_generate.ipynb)
+<div class="btns"><a class="btn primary" href="https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/blob/main/notebooks/session2_identify_enhance_generate.ipynb">Open notebook in Colab</a> <a class="btn" href="https://docs.google.com/presentation/d/1n1kq9obAvJWqE5WSC54MpdmMQfknO_zmvYP8aJY5c3Y/edit?usp=sharing">Slides</a></div>
 
 ## Talk
 
@@ -133,7 +125,7 @@ Colab)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/
   spectral fitting.
 
 - **Foundation models:** one large model pretrained on many surveys and
-  reused for many tasks (AstroCLIP, AION-1, Multimodal Universe), with
+  reused for many tasks (AION-1, built on the Multimodal Universe dataset), with
   their open questions.
 
 - **Pitfalls:** domain shift, out-of-distribution inputs, uncertainty,
@@ -141,7 +133,7 @@ Colab)](https://colab.research.google.com/github/aryana-haghjoo/ai-in-astronomy/
 
 ## Hands-on
 
-- Build a toy galaxy-spectrum simulator (Bagpipes in cartoon form).
+- Build a toy galaxy-spectrum simulator (a cartoon forward model).
 
 - **Enhance:** train a 1D CNN that turns noisy, low-resolution spectra
   into clean, high-resolution ones, and watch it fail on an object
@@ -213,9 +205,6 @@ an ML method really works for it?
 - Melchior et al. (2023), AJ 166, 74: autoencoding galaxy spectra
   (*spender*). [arXiv:2211.07890](https://arxiv.org/abs/2211.07890)
 
-- Parker et al. (2024), MNRAS 531, 4990: AstroCLIP.
-  [arXiv:2310.03024](https://arxiv.org/abs/2310.03024)
-
 - Multimodal Universe Collaboration (2024), NeurIPS: 100 TB of ML-ready
   data. [arXiv:2412.02527](https://arxiv.org/abs/2412.02527)
 
@@ -233,12 +222,6 @@ an ML method really works for it?
 
 ## Courses, tutorials and tools
 
-- **CosmicAI Graduate Certificate in AI and Machine Learning with an
-  Astrophysics-AI Badge** (UT Austin, online, 4 courses). Applications
-  for Fall 2027 close April 15, 2027.
-  [Announcement](https://cosmicai.org/events/applications-open-graduate-certificate-in-ai-and-machine-learning-with-an-astrophysics-ai-badge-nmj79)
-  [Curriculum](https://cosmicai.org/graduatecertificate)
-
 - [astroML](https://www.astroml.org) tutorials: classical ML on real
   astronomy data.
 
@@ -249,8 +232,8 @@ an ML method really works for it?
   Universe](https://github.com/MultimodalUniverse/MultimodalUniverse):
   ML-ready images, spectra and light curves from many surveys.
 
-- [AstroCLIP](https://github.com/PolymathicAI/AstroCLIP) code and
-  weights; [spender](https://pypi.org/project/spender) spectrum
+- [AION-1](https://github.com/PolymathicAI/AION) code and
+  weights (`pip install polymathic-aion`); [spender](https://pypi.org/project/spender) spectrum
   autoencoder.
 
 - General ML: [scikit-learn

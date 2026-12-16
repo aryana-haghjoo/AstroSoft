@@ -12,7 +12,7 @@ All links checked December 2026. ⭐ = best starting point if you read only one 
 - **Baron, D. (2019).** *Machine Learning in Astronomy: a practical overview.* [arXiv:1904.07248](https://arxiv.org/abs/1904.07248). A hands-on guide to classical ML (random forests, PCA, clustering, anomaly detection) for astronomers.
 - **Huertas-Company, M. & Lanusse, F. (2023).** *The Dawes Review 10: The impact of deep learning for the analysis of galaxy surveys.* PASA, 40, e001. [arXiv:2210.01813](https://arxiv.org/abs/2210.01813). The most complete review of deep learning for galaxies, with a critical look at what has actually delivered science.
 - **Zhao, X. & Ting, Y.-S.** *Foundation Models for Astrophysics* (book chapter / review). [arXiv:2608.02573](https://arxiv.org/abs/2608.02573). Recent and critical: what counts as a foundation model, and what evidence we should demand.
-- **Cranmer, K., Brehmer, J. & Louppe, G. (2020).** *The frontier of simulation-based inference.* PNAS, 117, 30055. [arXiv:1911.01429](https://arxiv.org/abs/1911.01429). If you fit SEDs or spectra with Bagpipes-style forward models, this is how ML is changing inference.
+- **Cranmer, K., Brehmer, J. & Louppe, G. (2020).** *The frontier of simulation-based inference.* PNAS, 117, 30055. [arXiv:1911.01429](https://arxiv.org/abs/1911.01429). If you fit SEDs or spectra with forward models, this is how ML is changing inference.
 
 ## 2. Key papers mentioned in the lectures
 
@@ -28,7 +28,6 @@ All links checked December 2026. ⭐ = best starting point if you read only one 
 - Schawinski, K. et al. (2017). *Generative adversarial networks recover features in astrophysical images of galaxies beyond the deconvolution limit.* MNRAS, 467, L110. [arXiv:1702.00403](https://arxiv.org/abs/1702.00403)
 - Portillo, S. K. N. et al. (2020). *Dimensionality reduction of SDSS spectra with variational autoencoders.* AJ, 160, 45. [arXiv:2002.10464](https://arxiv.org/abs/2002.10464)
 - Melchior, P. et al. (2023). *Autoencoding galaxy spectra I: architecture* ("spender"). AJ, 166, 74. [arXiv:2211.07890](https://arxiv.org/abs/2211.07890)
-- Parker, L. et al. (2024). *AstroCLIP: a cross-modal foundation model for galaxies.* MNRAS, 531, 4990. [arXiv:2310.03024](https://arxiv.org/abs/2310.03024)
 - The Multimodal Universe Collaboration (2024). *The Multimodal Universe: enabling large-scale machine learning with 100 TB of astronomical scientific data.* NeurIPS Datasets & Benchmarks. [arXiv:2412.02527](https://arxiv.org/abs/2412.02527)
 - Parker, L. et al. (2025). *AION-1: omnimodal foundation model for astronomical sciences.* NeurIPS 2025. [arXiv:2510.17960](https://arxiv.org/abs/2510.17960)
 - [Aryana: add your own spectral super-resolution / Lyman-α paper(s) here.]
@@ -40,12 +39,11 @@ All links checked December 2026. ⭐ = best starting point if you read only one 
 
 ## 4. Tutorials, courses and practice
 
-- ⭐ **CosmicAI Graduate Certificate in AI and Machine Learning with an Astrophysics-AI Badge** (NSF-Simons AI Institute for Cosmic Origins / UT Austin). Online, 4 courses / 12 credits; applications for Fall 2027 close April 15, 2027. [Announcement](https://cosmicai.org/events/applications-open-graduate-certificate-in-ai-and-machine-learning-with-an-astrophysics-ai-badge-nmj79) · [Curriculum](https://cosmicai.org/graduatecertificate)
 - **astroML** examples and tutorials: <https://www.astroml.org>. Classical ML on real astronomy data.
 - **Zoobot** (Walmsley et al. 2023, JOSS): pretrained galaxy-morphology models you can fine-tune on your own images in an afternoon. [GitHub](https://github.com/mwalmsley/zoobot) · [paper](https://joss.theoj.org/papers/10.21105/joss.05312)
 - **Galaxy10 datasets** (used in Session 1): [SDSS version](https://astronn.readthedocs.io/en/latest/galaxy10sdss.html) and the higher-quality [DECaLS version](https://astronn.readthedocs.io/en/latest/galaxy10.html) (17,736 256×256 images).
 - **Multimodal Universe** data on Hugging Face: ML-ready images, spectra and light curves from many surveys. [GitHub](https://github.com/MultimodalUniverse/MultimodalUniverse)
-- **AstroCLIP code and weights:** <https://github.com/PolymathicAI/AstroCLIP>
+- **AION-1 code and weights:** <https://github.com/PolymathicAI/AION> (`pip install polymathic-aion`; weights on [Hugging Face](https://huggingface.co/polymathic-ai/aion-base))
 - **spender** (spectrum autoencoder): `pip install spender`, [PyPI](https://pypi.org/project/spender)
 - **General ML foundations (not astronomy-specific, but excellent):**
   - [scikit-learn tutorials](https://scikit-learn.org/stable/tutorial/index.html)

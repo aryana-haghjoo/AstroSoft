@@ -24,7 +24,7 @@ AstroSoft (Physics 261), Winter 2027
 
 <!--
 ~30 s. Introduce yourself briefly: grad student, work on ML for spectra.
-Set expectations: "Two sessions. Today: why astronomers started using ML, the core ideas, and you'll train two classifiers yourselves. Next time: what else ML does beyond classification, up to foundation models. No ML background needed. If you've used EAZY or Bagpipes, you already know the hard part: fitting models to data."
+Set expectations: "Two sessions. Today: why astronomers started using ML, the core ideas, and you'll train two classifiers yourselves. Next time: what else ML does beyond classification, up to foundation models. No ML background needed. If you've ever fit a model to data, you already know the hard part."
 -->
 
 ---
@@ -100,7 +100,7 @@ Numbers: Wikipedia/Galaxy Zoo team; the 50M/150k figure is for the first year.
 
 - **1992:** neural networks classify galaxy morphology (Storrie-Lombardi, Lahav et al., MNRAS 259, 8P)
 - **1990s:** neural networks and decision trees separate stars from galaxies in sky surveys
-- **2000s:** random forests and SVMs for photometric redshifts and classification (think EAZY's job, done with ML)
+- **2000s:** random forests and SVMs for photometric redshifts and classification
 - **2014–15:** deep convolutional networks win the Kaggle *Galaxy Zoo* challenge (Dieleman, Willett & Dambre 2015)
 - **2020s:** generative models, simulation-based inference, foundation models (next session)
 
@@ -113,7 +113,7 @@ Good reference for this whole slide: Smith & Geach 2023, "Astronomia ex machina"
 
 ## What *is* machine learning?
 
-**Traditional modelling (what you do with Bagpipes):**
+**Traditional modelling (fitting a physical model):**
 physics → model with parameters → fit parameters to data
 
 **Machine learning:**
@@ -154,7 +154,7 @@ The difference: the model is not physically motivated, so we must test it much m
 | Today | ✅ | next session |
 
 <!--
-~45 s. Regression example the audience knows: photometric redshift is regression (EAZY does it with templates; ML does it by learning from spectroscopic redshifts).
+~45 s. Regression example the audience knows: photometric redshift is regression (template fitting does it with physical templates; ML does it by learning from spectroscopic redshifts).
 -->
 
 ---

@@ -80,7 +80,7 @@ Verified from the abstract (arXiv:1611.07526): "more than two million galaxy spe
 - **Trade-off:** fast and amortised, but you must check calibration and uncertainties
 
 <!--
-~1.5 min. Connect to their course: Bagpipes fits one galaxy with MCMC/nested sampling in minutes. A trained network gives an answer in milliseconds for millions of galaxies. But: is the posterior right? → simulation-based inference later.
+~1.5 min. Contrast with traditional fitting: an MCMC or nested-sampling fit to one galaxy takes minutes. A trained network gives an answer in milliseconds for millions of galaxies. But: is the posterior right? → simulation-based inference later.
 Abstract (verified): "about ten million times faster: 100 systems in approximately 1s on a single graphics processing unit." 
 -->
 
@@ -126,7 +126,7 @@ Abstract (verified): "about ten million times faster: 100 systems in approximate
 - Examples: VAEs on SDSS spectra (Portillo et al. 2020), *spender* (Melchior et al. 2023)
 
 <!--
-~1.5 min. Analogy: PCA, which many of them know (and EAZY's templates are a kind of linear basis). An autoencoder is non-linear PCA.
+~1.5 min. Analogy: PCA, which many of them know. An autoencoder is non-linear PCA.
 In the notebook, the latent space rediscovers redshift and age without being told.
 -->
 
@@ -149,13 +149,13 @@ In the notebook, the latent space rediscovers redshift and age without being tol
 
 ## Generative models for inference
 
-- Traditional: likelihood + MCMC (Bagpipes, EAZY's χ² over templates)
+- Traditional: write down a likelihood, then run MCMC or a χ² fit for each object
 - **Simulation-based inference (SBI):** simulate many (parameters, data) pairs → train a network to output the **posterior** directly
 - Works when the likelihood is intractable; inference becomes ~instant once trained ("amortised")
 - Cranmer, Brehmer & Louppe (2020), *The frontier of simulation-based inference*
 
 <!--
-~1 min. This is where the course content (SED fitting) meets ML most directly. Several groups now train neural posterior estimators on Bagpipes/Prospector-style simulations [GUESS: name specific papers if you want, e.g. SBI for SED fitting; I didn't add citations here].
+~1 min. This is where physical modelling meets ML most directly. Several groups now train neural posterior estimators on simulated spectra and SEDs [GUESS: name specific papers if you want, e.g. SBI for SED fitting; I didn't add citations here].
 -->
 
 ---
@@ -165,7 +165,6 @@ In the notebook, the latent space rediscovers redshift and age without being tol
 [IMAGE: diagram: many surveys (images, spectra, light curves) → one big pretrained model → many small downstream tasks]
 
 - Pretrain **once** on huge, diverse, mostly **unlabelled** data; reuse for many tasks
-- **AstroCLIP** (Parker et al. 2024): galaxy images + DESI spectra in one shared latent space
 - **AION-1** (Parker et al. 2025): 39 data modalities from 5 surveys (Legacy Survey, HSC, SDSS, DESI, Gaia), >200 million objects
 - **Multimodal Universe** (2024): ~100 TB of ML-ready open data
 
@@ -208,13 +207,13 @@ In the notebook, the latent space rediscovers redshift and age without being tol
 
 **Notebook:** `session2_identify_enhance_generate.ipynb` (Colab, T4 GPU)
 
-1. Build a toy galaxy-spectrum simulator (Bagpipes in cartoon form)
+1. Build a toy galaxy-spectrum simulator (a cartoon forward model)
 2. **Enhance:** a 1D CNN for denoising + super-resolution, and an out-of-distribution failure
 3. **Identify:** a VAE flags anomalous spectra (AGN, stars, Lyα emitters, glitches)
 4. **Generate:** sample new spectra, morph one galaxy into another
 5. *Optional:* the enhancer on a real SDSS spectrum
 
-**Before you leave:** see `further_reading.md`, including the CosmicAI graduate certificate.
+**Before you leave:** see the further reading page on the course website.
 
 <!--
 At ~45 min, show the anomaly-detection results on screen: which anomaly types were easy (Lyα emitters, AGN) and which were hard (glitches, some stars). Close with the take-home question from Session 1, now with more tools.

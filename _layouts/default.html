@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="{% if page.hero %}has-hero{% endif %}">
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="dot"></span>AI in Astronomy</a>
+      <div class="links">
+        <a href="{{ '/' | relative_url }}#sessions">Sessions</a>
+        <a href="{{ '/syllabus.html' | relative_url }}">Syllabus</a>
+        <a href="{{ '/further_reading.html' | relative_url }}">Reading</a>
+        <a href="https://github.com/aryana-haghjoo/ai-in-astronomy">GitHub</a>
+      </div>
+    </div>
+  </nav>
+  {% if page.hero %}
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">AstroSoft · Physics 261 · UC Riverside · Winter 2027</p>
+      <h1>AI in Astronomy</h1>
+      <p class="lede">Two sessions on machine learning for astronomers, from Galaxy Zoo to foundation models. No ML background needed.</p>
+      <div class="chips">
+        <span class="chip">Wed, Mar 10 &amp; Fri, Mar 12, 2027</span>
+        <span class="chip">3:00–3:50 PM</span>
+        <span class="chip">Talk + hands-on Colab notebook</span>
+      </div>
+      <p class="tbd">Dates may change.</p>
+    </div>
+  </header>
+  {% else %}
+  <header class="page-head"><div class="wrap"><p class="kicker">AI in Astronomy · AstroSoft (Physics 261)</p><h1>{{ page.title }}</h1></div></header>
+  {% endif %}
+  <main class="wrap content{% if page.hero %} home{% endif %}">
+    {{ content }}
+  </main>
+  <footer class="foot">
+    <div class="wrap">Lecturer: Aryana Haghjoo · Course instructor: Prof. Bahram Mobasher · UC Riverside</div>
+  </footer>
+</body>
+</html>
