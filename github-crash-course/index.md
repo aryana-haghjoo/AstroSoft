@@ -35,13 +35,13 @@ This page is a complete, self-paced guide. In class we do a short live version (
     <h3>Good research code habits</h3>
     <p>Layout, pinned environments, tests, reproducible figures, DOIs and citing software: how to make research code others can rerun.</p>
     <div class="btns">
-      <a class="btn primary" href="research-code-habits.html">Read the habits</a>
-      <a class="btn" href="research-code-habits.html#checklist">Paper checklist</a>
+      <a class="btn primary" href="#habits">Read the habits</a>
+      <a class="btn" href="#paper-checklist">Paper checklist</a>
     </div>
   </article>
 </div>
 
-**Contents:** [Git and GitHub in one minute](#basics) · [One-time setup](#setup) · [The everyday loop](#loop) · [Notebooks and Colab](#colab) · [Working with others](#together) · [Good habits](#habits) · [Hands-on exercise](#exercise) · [Cheat sheet](#cheatsheet) · [When things go wrong](#trouble) · [Learn more](#more)
+**Contents:** [Git and GitHub in one minute](#basics) · [One-time setup](#setup) · [The everyday loop](#loop) · [Notebooks and Colab](#colab) · [Working with others](#together) · [Good habits for research code](#habits) · [Hands-on exercise](#exercise) · [Cheat sheet](#cheatsheet) · [When things go wrong](#trouble) · [Learn more](#more)
 
 <h2 id="basics">1. Git and GitHub in one minute</h2>
 
@@ -186,9 +186,13 @@ On GitHub, a yellow banner offers **Compare & pull request**. A **pull request**
 - **Forks:** to suggest changes to someone else's project (for example an open-source package), click **Fork** to get your own copy, push to it, and open a pull request back to the original.
 - **Merge conflicts** happen when two people change the same lines. Git marks the spot in the file with `<<<<<<<`, `=======` and `>>>>>>>`. Edit the file to keep the right version, delete the markers, then `git add` the file and `git commit`.
 
-<h2 id="habits">6. Good habits</h2>
+<h2 id="habits">6. Good habits for research code</h2>
 
-The essentials for any repository are below. For research code there is a full page: **[Good research code habits](research-code-habits.html)** (project layout, pinned environments, docstrings, packaging, tests, reproducible figures, DOIs and citing software, and AI coding assistants).
+Most research code is written in a hurry by one person and then has to be rerun months later: for a referee report, a new dataset, a thesis chapter or a student who takes over the project. Nobody expects research code to be perfect, but a few habits make it far easier to trust, rerun and share. None of these needs extra tools beyond Git and Python.
+
+**In this section:** [Essentials](#essentials) · [Project layout](#layout) · [Pin the environment](#env) · [Readable code](#readable) · [Notebooks to a package](#package) · [Tests](#tests) · [Data and secrets](#data) · [Reproducible results](#results) · [Share and get credit](#credit) · [AI coding assistants](#ai) · [Paper checklist](#paper-checklist)
+
+<h3 id="essentials">The essentials for any repository</h3>
 
 - **Never commit passwords, API keys or tokens.** Anything pushed to a public repository should be treated as public forever, even if you delete it later. Keep secrets in a file listed in `.gitignore`, or in environment variables.
 - **Keep data out of Git.** Git is for code and small files. GitHub warns about files over 50 MB and blocks files over 100 MB. List data folders in `.gitignore` and write in your README where the data come from (a survey archive, Zenodo, a shared drive).
@@ -210,6 +214,171 @@ data/
 # Secrets
 .env
 ```
+
+<h3 id="layout">Lay out the project the same way every time</h3>
+
+A predictable layout means anyone (including you, later) knows where things are:
+
+```text
+my-project/
+├── README.md            # what this is, how to install, how to reproduce the results
+├── LICENSE
+├── environment.yml      # or pyproject.toml + uv.lock (see below)
+├── pyproject.toml       # makes src/ installable (below)
+├── src/myproject/       # reusable functions: the real code
+├── scripts/             # short scripts that run the analysis, one per step or figure
+├── notebooks/           # exploration and plots; import from src/, don't define everything here
+├── tests/               # small checks for src/ (below)
+├── data/                # NOT in Git: listed in .gitignore, README says where it comes from
+└── figures/             # generated outputs, ideally also ignored and remade by scripts
+```
+
+The README is the most important file. At minimum it says what the code does, how to install it, where the data come from, and **which command makes each figure or table in the paper**.
+
+<h3 id="env">Pin your environment</h3>
+
+"It worked on my laptop" usually means a different package version. Record the environment in a file that lives in the repository.
+
+**With conda** (good when you need non-Python libraries, compilers or packages from conda-forge):
+
+```bash
+conda env export --from-history > environment.yml   # packages you asked for, readable
+conda env export > environment-lock.yml             # every exact version, for exact reruns
+conda env create -f environment.yml                 # recreate it on another machine
+```
+
+**With [uv](https://docs.astral.sh/uv/)** (fast, pure-Python projects):
+
+```bash
+uv init my-project && cd my-project
+uv add numpy astropy matplotlib     # records them in pyproject.toml and pins exact versions in uv.lock
+uv run python scripts/make_fig1.py  # runs inside the project's environment
+uv sync                             # a collaborator gets the identical environment
+```
+
+Commit `environment.yml` or `pyproject.toml` + `uv.lock`. Update them when you add a package, not the week before submission.
+
+<h3 id="readable">Write code that reads like the method section</h3>
+
+- **Small functions that do one thing,** with names that say what they compute: `fit_rotation_curve(r, v, v_err)` rather than `doit2(x, y, z)`. If a notebook cell is longer than a screen, it probably wants to be a function.
+- **Docstrings** for every function someone else might call: what goes in (with units), what comes out, and a reference for the method. The NumPy style is the common one in astronomy:
+
+```python
+def luminosity_distance(z, H0=70.0, Om0=0.3):
+    """Luminosity distance in a flat Lambda-CDM universe.
+
+    Parameters
+    ----------
+    z : float or array
+        Redshift.
+    H0 : float
+        Hubble constant in km/s/Mpc.
+    Om0 : float
+        Matter density today.
+
+    Returns
+    -------
+    astropy.units.Quantity
+        Luminosity distance in Mpc.
+    """
+```
+
+- **No magic numbers.** Put constants and choices (apertures, cuts, priors) at the top of the file or in a config file, with a comment saying where they come from.
+- **Use units and existing tools.** `astropy.units` and `astropy.cosmology` already handle units and cosmology correctly; reuse well-tested code instead of rewriting it.
+- **Don't copy and paste code between notebooks.** The second time you copy a block, move it into `src/` and import it.
+
+<h3 id="package">From notebooks to a small package</h3>
+
+Notebooks are great for exploring and plotting, but code that lives only in notebooks is hard to reuse and test. Move the functions into `src/myproject/` and make the folder installable with a minimal `pyproject.toml`:
+
+```toml
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myproject"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "astropy"]
+```
+
+Then install it once in *editable* mode, so changes to the source are picked up immediately:
+
+```bash
+pip install -e .        # or: uv pip install -e .
+```
+
+Now any notebook or script can do `from myproject.fitting import fit_rotation_curve`. In Jupyter, `%load_ext autoreload` and `%autoreload 2` reload your edited functions without restarting the kernel.
+
+<h3 id="tests">Test the parts that matter</h3>
+
+You don't need full test coverage. A handful of checks on the functions your results depend on catches most silent bugs, especially after you change something months later. Put them in `tests/` and run them with [pytest](https://docs.pytest.org):
+
+```python
+# tests/test_cosmology.py
+import numpy as np
+from myproject.cosmology import luminosity_distance
+
+def test_zero_redshift():
+    assert luminosity_distance(0).value == 0
+
+def test_matches_astropy():
+    from astropy.cosmology import FlatLambdaCDM
+    ref = FlatLambdaCDM(H0=70, Om0=0.3).luminosity_distance(1.0)
+    assert np.isclose(luminosity_distance(1.0).value, ref.value, rtol=1e-4)
+```
+
+```bash
+pip install pytest
+pytest            # finds and runs every test_*.py file
+```
+
+Good tests for research code: a known analytic answer, a limiting case, a comparison with an established package, and a tiny simulated dataset where you know the true parameters. Once tests exist, GitHub Actions can run them on every push for free.
+
+<h3 id="data">Data and secrets</h3>
+
+- **Treat raw data as read-only.** Scripts read from `data/raw/` and write to `data/processed/` or `figures/`; never edit the raw files by hand.
+- **Record provenance** in the README: archive, query or data release, date downloaded, and the command or script that fetched it. Best of all is a script that downloads it (for example with `astroquery`).
+- **Keep data and outputs out of Git** (`.gitignore`). For data you produce and want to share, use [Zenodo](https://zenodo.org) or your archive of choice and link the DOI.
+- **Never commit passwords, tokens or API keys.** Read them from environment variables or a `.env` file that is in `.gitignore`. If one is ever pushed, revoke it immediately: deleting the file does not remove it from the history.
+
+<h3 id="results">Make every result reproducible</h3>
+
+- **One script (or notebook) per figure or table**, named after it (`scripts/fig3_mass_function.py`). "Restart kernel and run all" should reproduce a notebook's outputs.
+- **Set random seeds** for anything stochastic (`rng = np.random.default_rng(42)`), and say so.
+- **Record versions:** the environment file, plus the Git commit the results came from. Printing `git rev-parse --short HEAD` into your output logs makes this automatic.
+- **Tag the version used for a paper:** `git tag -a paper-v1 -m "Submitted version" && git push --tags`, or make a GitHub *release*. You can always return to exactly that code.
+
+<h3 id="credit">Share your code and get credit for it</h3>
+
+- **Add a licence** (MIT or BSD-3-Clause are common in astronomy). Without one, others are legally not allowed to reuse your code.
+- **Get a DOI:** connect your GitHub account to [Zenodo](https://help.zenodo.org/docs/github/), switch on the repository, and every GitHub release is archived with a citable DOI.
+- **Add a `CITATION.cff` file** to the repository: GitHub then shows a "Cite this repository" button. Generate one with [cffinit](https://citation-file-format.github.io/cff-initializer-javascript/).
+- **Register larger codes** with the [Astrophysics Source Code Library (ASCL)](https://ascl.net), which is indexed by ADS, so citations to your code are counted.
+- **Cite the software and data you use.** Most packages say how (for example `import astropy; print(astropy.__citation__)`), surveys give an acknowledgement text, and AAS journals have a `\software{}` tag for this. Find the papers on [NASA ADS](https://ui.adsabs.harvard.edu).
+
+<h3 id="ai">Using AI coding assistants responsibly</h3>
+
+AI assistants (Copilot, ChatGPT, Claude and others) can save a lot of time on boilerplate, plotting and unfamiliar libraries. They also produce code that looks right and is subtly wrong. Some ground rules for research code:
+
+- **You are responsible for every line.** Read and understand what it wrote before you run it on your data; if you can't explain it, don't use it.
+- **Check the science, not only that it runs.** Units, cosmology conventions, sign conventions and edge cases are exactly where generated code goes wrong. This is where your tests pay off.
+- **Verify every citation, function and parameter it names.** Assistants sometimes invent papers or arguments that don't exist.
+- **Mind what you paste in.** Don't share credentials, or proprietary or embargoed data, unless the tool is approved for that by your collaboration or institution.
+- **Follow your journal's and collaboration's policy** on disclosing AI use.
+
+<h3 id="paper-checklist">Checklist before you submit a paper</h3>
+
+<ol class="steps">
+  <li>The README says how to install the code and which command makes each figure and table.</li>
+  <li>The environment file is up to date, and a fresh environment built from it runs everything.</li>
+  <li>Every figure is made by a script or a notebook that runs top to bottom.</li>
+  <li>Tests pass, and random seeds are fixed.</li>
+  <li>No data, passwords or tokens are in the repository; the README says where the data come from.</li>
+  <li>The code has a licence, a release or tag for this paper, and a DOI (Zenodo) you cite in the paper.</li>
+  <li>You cite the software and data you used.</li>
+</ol>
 
 <h2 id="exercise">7. Hands-on exercise (about 15 minutes)</h2>
 

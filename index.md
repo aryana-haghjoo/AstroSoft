@@ -22,7 +22,7 @@ chips: ["MWF 3:00–3:50 PM", "In person", "Instructor: Prof. Bahram Mobasher"]
     </ul>
     <div class="btns">
       <a class="btn primary" href="{{ '/github-crash-course/' | relative_url }}">Open the guide</a>
-      <a class="btn" href="{{ '/github-crash-course/research-code-habits.html' | relative_url }}">Research code habits</a>
+      <a class="btn" href="{{ '/github-crash-course/#habits' | relative_url }}">Research code habits</a>
     </div>
   </article>
   <article class="card">
